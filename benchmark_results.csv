@@ -1,0 +1,6 @@
+circuit,inputs,outputs,gates,faults,sat_detected,brute_detected,coverage,sat_time,brute_time,mismatches
+2-bit Ripple Carry Adder,5,3,14,38,38,38,100.00,0.00414958,0.00297650,0
+Redundant Logic Circuit,2,1,2,8,5,5,62.50,0.00031679,0.00023833,0
+AND-OR-NOT Chain,3,1,3,12,12,12,100.00,0.00039421,0.00074692,0
+3-bit Parity Checker,3,1,2,10,10,10,100.00,0.00031367,0.00041704,0
+4-bit Carry Lookahead Adder,9,5,20,58,58,58,100.00,0.00786154,0.01962558,0

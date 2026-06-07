@@ -1,0 +1,81 @@
+{
+  "name": "2-bit Ripple Carry Adder",
+  "description": "Combinational 2-bit ripple-carry adder used for SAT-based ATPG experiments.",
+  "inputs": ["A0", "A1", "B0", "B1", "Cin"],
+  "outputs": ["S0", "S1", "Cout"],
+  "gates": [
+    {
+      "type": "XOR",
+      "inputs": ["A0", "B0"],
+      "output": "X1"
+    },
+    {
+      "type": "XOR",
+      "inputs": ["X1", "Cin"],
+      "output": "S0"
+    },
+
+    {
+      "type": "AND",
+      "inputs": ["A0", "B0"],
+      "output": "A0B0"
+    },
+    {
+      "type": "AND",
+      "inputs": ["A0", "Cin"],
+      "output": "A0Cin"
+    },
+    {
+      "type": "AND",
+      "inputs": ["B0", "Cin"],
+      "output": "B0Cin"
+    },
+    {
+      "type": "OR",
+      "inputs": ["A0B0", "A0Cin"],
+      "output": "C1_part"
+    },
+    {
+      "type": "OR",
+      "inputs": ["C1_part", "B0Cin"],
+      "output": "C1"
+    },
+
+    {
+      "type": "XOR",
+      "inputs": ["A1", "B1"],
+      "output": "X2"
+    },
+    {
+      "type": "XOR",
+      "inputs": ["X2", "C1"],
+      "output": "S1"
+    },
+
+    {
+      "type": "AND",
+      "inputs": ["A1", "B1"],
+      "output": "A1B1"
+    },
+    {
+      "type": "AND",
+      "inputs": ["A1", "C1"],
+      "output": "A1C1"
+    },
+    {
+      "type": "AND",
+      "inputs": ["B1", "C1"],
+      "output": "B1C1"
+    },
+    {
+      "type": "OR",
+      "inputs": ["A1B1", "A1C1"],
+      "output": "Cout_part"
+    },
+    {
+      "type": "OR",
+      "inputs": ["Cout_part", "B1C1"],
+      "output": "Cout"
+    }
+  ]
+}

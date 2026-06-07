@@ -1,0 +1,18 @@
+{
+  "name": "3-bit Parity Checker",
+  "description": "Computes odd parity over 3 input bits using a tree of XOR gates. All internal wires are observable through a single output, making fault coverage analysis interesting.",
+  "inputs": ["A", "B", "C"],
+  "outputs": ["PARITY"],
+  "gates": [
+    {
+      "type": "XOR",
+      "inputs": ["A", "B"],
+      "output": "AB_xor"
+    },
+    {
+      "type": "XOR",
+      "inputs": ["AB_xor", "C"],
+      "output": "PARITY"
+    }
+  ]
+}

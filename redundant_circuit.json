@@ -1,0 +1,18 @@
+{
+  "name": "Redundant Logic Circuit",
+  "description": "Small redundant combinational circuit used to demonstrate undetectable stuck-at faults.",
+  "inputs": ["A", "B"],
+  "outputs": ["OUT"],
+  "gates": [
+    {
+      "type": "AND",
+      "inputs": ["A", "B"],
+      "output": "AB"
+    },
+    {
+      "type": "OR",
+      "inputs": ["A", "AB"],
+      "output": "OUT"
+    }
+  ]
+}

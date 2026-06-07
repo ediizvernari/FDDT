@@ -1,0 +1,37 @@
+{
+  "name": "4-bit Carry Lookahead Adder",
+  "description": "A 4-bit carry lookahead adder (CLA). Computes generate/propagate signals and resolves all carries in parallel, avoiding the ripple delay. A much richer fault space than the 2-bit ripple adder, with 9 inputs and 5 outputs.",
+  "inputs": ["A0", "A1", "A2", "A3", "B0", "B1", "B2", "B3", "Cin"],
+  "outputs": ["S0", "S1", "S2", "S3", "Cout"],
+  "gates": [
+    { "type": "XOR", "inputs": ["A0", "B0"], "output": "P0" },
+    { "type": "XOR", "inputs": ["A1", "B1"], "output": "P1" },
+    { "type": "XOR", "inputs": ["A2", "B2"], "output": "P2" },
+    { "type": "XOR", "inputs": ["A3", "B3"], "output": "P3" },
+
+    { "type": "AND", "inputs": ["A0", "B0"], "output": "G0" },
+    { "type": "AND", "inputs": ["A1", "B1"], "output": "G1" },
+    { "type": "AND", "inputs": ["A2", "B2"], "output": "G2" },
+    { "type": "AND", "inputs": ["A3", "B3"], "output": "G3" },
+
+    { "type": "XOR", "inputs": ["P0", "Cin"],  "output": "S0" },
+
+    { "type": "AND", "inputs": ["P0", "Cin"],  "output": "P0Cin" },
+    { "type": "OR",  "inputs": ["G0", "P0Cin"], "output": "C1" },
+
+    { "type": "XOR", "inputs": ["P1", "C1"],   "output": "S1" },
+
+    { "type": "AND", "inputs": ["P1", "C1"],   "output": "P1C1" },
+    { "type": "OR",  "inputs": ["G1", "P1C1"], "output": "C2" },
+
+    { "type": "XOR", "inputs": ["P2", "C2"],   "output": "S2" },
+
+    { "type": "AND", "inputs": ["P2", "C2"],   "output": "P2C2" },
+    { "type": "OR",  "inputs": ["G2", "P2C2"], "output": "C3" },
+
+    { "type": "XOR", "inputs": ["P3", "C3"],   "output": "S3" },
+
+    { "type": "AND", "inputs": ["P3", "C3"],   "output": "P3C3" },
+    { "type": "OR",  "inputs": ["G3", "P3C3"], "output": "Cout" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "AND-OR-NOT Chain",
+  "description": "Simple 3-input combinational circuit chaining AND, OR, and NOT gates. Good for verifying basic stuck-at detection across a short path.",
+  "inputs": ["A", "B", "C"],
+  "outputs": ["OUT"],
+  "gates": [
+    {
+      "type": "AND",
+      "inputs": ["A", "B"],
+      "output": "AB"
+    },
+    {
+      "type": "NOT",
+      "inputs": ["C"],
+      "output": "NC"
+    },
+    {
+      "type": "OR",
+      "inputs": ["AB", "NC"],
+      "output": "OUT"
+    }
+  ]
+}
