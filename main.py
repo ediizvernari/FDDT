@@ -47,36 +47,6 @@ def brute_force_atpg(circuit, fault):
         "faulty_outputs": None
     }
 
-
-def run_single_fault_brute_force_demo(circuit):
-    fault = {
-        "wire": "C1",
-        "stuck_at": 0
-    }
-
-    result = brute_force_atpg(circuit, fault)
-
-    print("=" * 60)
-    print("Brute-Force ATPG Demo")
-    print("=" * 60)
-    print(f"Circuit: {circuit.name}")
-    print(f"Fault: {fault['wire']} stuck-at-{fault['stuck_at']}")
-
-    if result["detected"]:
-        print("Status: DETECTED")
-
-        print("\nTest vector:")
-        print(input_vector_to_string(result["test_vector"]))
-
-        print("\nGood outputs:")
-        print(result["good_outputs"])
-
-        print("\nFaulty outputs:")
-        print(result["faulty_outputs"])
-    else:
-        print("Status: UNDETECTABLE")
-
-
 def run_single_fault_sat_demo(circuit):
     fault = {
         "wire": "C1",
@@ -261,7 +231,6 @@ def run_redundant_circuit_unsat_demo():
 def main():
     adder = Circuit.from_json("ripple_adder_2bit.json")
 
-    run_single_fault_brute_force_demo(adder)
     run_single_fault_sat_demo(adder)
     run_fault_coverage_report_with_sat(adder)
     compare_brute_force_and_sat(adder)

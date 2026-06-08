@@ -10,6 +10,7 @@ from sat_encoder import sat_based_atpg
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
 CIRCUIT_FILES = [
     "and_or_not.json",
     "parity_checker.json",
@@ -85,6 +86,24 @@ def test_detected_sat_vectors_are_valid_for_all_faults():
                 f"Invalid SAT vector for {circuit.name}: "
                 f"{fault['wire']} stuck-at-{fault['stuck_at']}"
             )
+
+
+def test_detected_sat_vectors_contain_all_primary_inputs():
+    for circuit_file in CIRCUIT_FILES:
+        circuit = load_circuit(circuit_file)
+
+        for fault in circuit.generate_stuck_at_faults():
+            sat_result = sat_based_atpg(circuit, fault)
+
+            if not sat_result["detected"]:
+                continue
+
+            test_vector = sat_result["test_vector"]
+
+            assert set(test_vector.keys()) == set(circuit.inputs)
+
+            for value in test_vector.values():
+                assert value in [0, 1]
 
 
 def test_redundant_internal_fault_is_undetectable():

@@ -81,3 +81,97 @@ def test_generate_stuck_at_faults_contains_both_fault_types_for_each_wire():
     for wire in wires:
         assert {"wire": wire, "stuck_at": 0} in faults
         assert {"wire": wire, "stuck_at": 1} in faults
+
+
+def test_parity_checker_truth_table():
+    circuit = load_circuit("parity_checker.json")
+
+    expected_outputs = {
+        (0, 0, 0): 0,
+        (0, 0, 1): 1,
+        (0, 1, 0): 1,
+        (0, 1, 1): 0,
+        (1, 0, 0): 1,
+        (1, 0, 1): 0,
+        (1, 1, 0): 0,
+        (1, 1, 1): 1,
+    }
+
+    for (a, b, c), expected in expected_outputs.items():
+        result = circuit.evaluate({"A": a, "B": b, "C": c})
+        assert result == {"PARITY": expected}
+
+
+def test_redundant_circuit_truth_table():
+    circuit = load_circuit("redundant_circuit.json")
+
+    expected_outputs = {
+        (0, 0): 0,
+        (0, 1): 0,
+        (1, 0): 1,
+        (1, 1): 1,
+    }
+
+    for (a, b), expected in expected_outputs.items():
+        result = circuit.evaluate({"A": a, "B": b})
+        assert result == {"OUT": expected}
+
+
+def test_ripple_adder_2bit_matches_integer_addition():
+    circuit = load_circuit("ripple_adder_2bit.json")
+
+    for a in range(4):
+        for b in range(4):
+            for cin in [0, 1]:
+                input_vector = {
+                    "A0": a & 1,
+                    "A1": (a >> 1) & 1,
+                    "B0": b & 1,
+                    "B1": (b >> 1) & 1,
+                    "Cin": cin,
+                }
+
+                outputs = circuit.evaluate(input_vector)
+
+                actual = (
+                    outputs["S0"]
+                    + 2 * outputs["S1"]
+                    + 4 * outputs["Cout"]
+                )
+
+                expected = a + b + cin
+
+                assert actual == expected
+
+
+def test_4_bit_cla_matches_integer_addition():
+    circuit = load_circuit("4_bit_cla.json")
+
+    for a in range(16):
+        for b in range(16):
+            for cin in [0, 1]:
+                input_vector = {
+                    "A0": a & 1,
+                    "A1": (a >> 1) & 1,
+                    "A2": (a >> 2) & 1,
+                    "A3": (a >> 3) & 1,
+                    "B0": b & 1,
+                    "B1": (b >> 1) & 1,
+                    "B2": (b >> 2) & 1,
+                    "B3": (b >> 3) & 1,
+                    "Cin": cin,
+                }
+
+                outputs = circuit.evaluate(input_vector)
+
+                actual = (
+                    outputs["S0"]
+                    + 2 * outputs["S1"]
+                    + 4 * outputs["S2"]
+                    + 8 * outputs["S3"]
+                    + 16 * outputs["Cout"]
+                )
+
+                expected = a + b + cin
+
+                assert actual == expected
